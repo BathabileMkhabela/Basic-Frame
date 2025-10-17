@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Common First Aid Situations</title>
+  <meta name="description" content="Educational infographic gallery: Common First Aid Situations with interactive tiles and first aid steps." />
+  <style>
+    :root {
+      --bg-start: #f4f8ff;
+      --bg-end: #e7f0ff;
+      --tile-bg: #ffffff;
+      --tile-border: #d9e6ff;
+      --primary: #3b82f6; /* soft blue */
+      --primary-600: #2563eb;
+      --accent: #22c55e; /* green for positive */
+      --warning: #f59e0b; /* amber */
+      --danger: #ef4444; /* red */
+      --ink: #0f172a; /* slate-900 */
+      --muted: #475569; /* slate-600 */
+      --shadow: 0 6px 20px rgba(2, 6, 23, 0.08);
+      --shadow-lg: 0 20px 40px rgba(2, 6, 23, 0.15);
+      --radius: 18px;
+      --radius-sm: 12px;
+    }
+
+    html, body {
+      height: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--bg-start), var(--bg-end));
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px 56px;
+    }
+
+    header h1 {
+      margin: 0 0 8px 0;
+      font-size: clamp(28px, 3.5vw, 40px);
+      letter-spacing: -0.02em;
+    }
+
+    header p {
+      margin: 0 0 28px 0;
+      color: var(--muted);
+      font-size: clamp(14px, 1.6vw, 16px);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    @media (max-width: 860px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    figure.tile {
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .art {
+      position: relative;
+      background: var(--tile-bg);
+      border: 1px solid var(--tile-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      aspect-ratio: 1 / 1; /* keep square */
+      transition: transform .2s ease, box-shadow .2s ease;
+      isolation: isolate;
+    }
+
+    .art:hover, .art:focus-within {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    /* subtle gradient tint inside tiles */
+    .art::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(120% 100% at 100% 0%, rgba(59,130,246,0.06) 0%, rgba(59,130,246,0) 60%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .art svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    .corner-icon {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid var(--tile-border);
+      border-radius: 10px;
+      padding: 6px;
+      z-index: 2;
+      box-shadow: 0 4px 10px rgba(2, 6, 23, 0.10);
+    }
+
+    .reveal-btn {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      z-index: 2;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 14px;
+      font-weight: 600;
+      font-size: 14px;
+      color: white;
+      background: linear-gradient(180deg, var(--primary), var(--primary-600));
+      box-shadow: 0 8px 16px rgba(37, 99, 235, 0.35);
+      cursor: pointer;
+    }
+
+    .reveal-btn:focus-visible {
+      outline: 3px solid rgba(37, 99, 235, 0.5);
+      outline-offset: 2px;
+    }
+
+    .overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(2px);
+      display: grid;
+      place-items: center;
+      z-index: 3;
+    }
+
+    .overlay-panel {
+      width: min(86%, 520px);
+      background: #ffffff;
+      border-radius: var(--radius-sm);
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--tile-border);
+      padding: 18px 18px 12px;
+    }
+
+    .overlay-panel h3 {
+      margin: 0 0 6px 0;
+      font-size: 18px;
+    }
+
+    .overlay-panel p.note {
+      margin: 0 0 10px 0;
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .steps {
+      margin: 8px 0 10px;
+      padding-left: 18px;
+    }
+
+    .steps li { margin: 6px 0; }
+
+    .overlay-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .btn-secondary {
+      appearance: none;
+      border: 1px solid var(--tile-border);
+      background: #fff;
+      color: var(--ink);
+      padding: 8px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+
+    figcaption {
+      padding: 0 6px 0 6px;
+    }
+
+    .caption-title {
+      margin: 0;
+      font-weight: 600;
+      color: var(--ink);
+    }
+    .caption-sub {
+      margin: 2px 0 0 0;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    footer {
+      margin-top: 32px;
+      color: var(--muted);
+      text-align: center;
+      font-size: 14px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .art { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>Common First Aid Situations</h1>
+      <p>Four quick scenarios. Calm, clear visuals. Click each tile for example steps.</p>
+    </header>
+
+    <section class="grid" aria-label="Infographic gallery: Common First Aid Situations">
+      <!-- 1) Accident / Fall Injury -->
+      <figure class="tile" role="group" aria-labelledby="cap-accident">
+        <div class="art" aria-live="polite">
+          <div class="corner-icon" aria-hidden="true">
+            <!-- Warning triangle icon -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 4l9 16H3l9-16z" fill="#fff" stroke="#f59e0b" stroke-width="2"/>
+              <path d="M12 9v5" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="12" cy="16" r="1.2" fill="#f59e0b"/>
+            </svg>
+          </div>
+
+          <!-- Scene: person after a fall -->
+          <svg role="img" aria-labelledby="title-accident desc-accident" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+            <title id="title-accident">Accident or fall injury</title>
+            <desc id="desc-accident">A person lying on the ground near steps with a dropped backpack.</desc>
+            <!-- background floor -->
+            <rect x="0" y="500" width="800" height="300" fill="#eef4ff"/>
+            <!-- steps / curb -->
+            <rect x="520" y="420" width="200" height="24" rx="6" fill="#dbe7ff"/>
+            <rect x="520" y="450" width="200" height="24" rx="6" fill="#dbe7ff"/>
+            <!-- person body -->
+            <ellipse cx="330" cy="560" rx="110" ry="28" fill="#dbe7ff"/>
+            <circle cx="300" cy="450" r="32" fill="#fecdd3"/>
+            <rect x="250" y="470" width="120" height="70" rx="20" fill="#93c5fd"/>
+            <rect x="340" y="520" width="120" height="26" rx="10" fill="#64748b"/>
+            <rect x="220" y="520" width="90" height="26" rx="10" fill="#64748b"/>
+            <!-- backpack -->
+            <rect x="430" y="470" width="66" height="52" rx="12" fill="#7dd3fc"/>
+            <rect x="452" y="460" width="40" height="12" rx="6" fill="#38bdf8"/>
+            <!-- motion lines -->
+            <path d="M230 505c20-10 40-10 60 0" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+
+          <button class="reveal-btn" aria-expanded="false" aria-controls="ov-accident">Click to Reveal Example</button>
+
+          <div id="ov-accident" class="overlay" hidden>
+            <div class="overlay-panel" role="dialog" aria-labelledby="ov-accident-h" aria-modal="true">
+              <h3 id="ov-accident-h">First Aid steps — Accident / Fall Injury</h3>
+              <p class="note">Stay calm. Ensure the scene is safe before approaching.</p>
+              <ol class="steps">
+                <li>Do not move the person if you suspect head, neck, or back injury.</li>
+                <li>Check responsiveness and breathing; call emergency services if needed.</li>
+                <li>Control any bleeding and apply a cold pack to swollen areas.</li>
+                <li>Keep the person warm and reassured; monitor until help arrives.</li>
+              </ol>
+              <div class="overlay-actions">
+                <button class="btn-secondary" data-close>Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption id="cap-accident">
+          <p class="caption-title">What should you do first?</p>
+          <p class="caption-sub">Click to see First Aid steps.</p>
+        </figcaption>
+      </figure>
+
+      <!-- 2) Burn -->
+      <figure class="tile" role="group" aria-labelledby="cap-burn">
+        <div class="art" aria-live="polite">
+          <div class="corner-icon" aria-hidden="true">
+            <!-- medical cross icon -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="4" y="10" width="16" height="4" rx="2" fill="#3b82f6"/>
+              <rect x="10" y="4" width="4" height="16" rx="2" fill="#3b82f6"/>
+            </svg>
+          </div>
+
+          <!-- Scene: hand near hot cup / steam -->
+          <svg role="img" aria-labelledby="title-burn desc-burn" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+            <title id="title-burn">Burn from hot surface or liquid</title>
+            <desc id="desc-burn">A hand close to a steaming mug on a table with a spill.</desc>
+            <!-- table -->
+            <rect x="0" y="520" width="800" height="280" fill="#eaf2ff"/>
+            <!-- mug -->
+            <rect x="480" y="410" width="70" height="90" rx="12" fill="#bfdbfe"/>
+            <rect x="545" y="430" width="24" height="40" rx="12" fill="#93c5fd"/>
+            <!-- steam -->
+            <path d="M510 390c-10-16 10-22 0-36" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+            <path d="M530 385c-10-16 10-22 0-36" stroke="#94a3b8" stroke-width="4" stroke-linecap="round"/>
+            <!-- spill -->
+            <ellipse cx="560" cy="520" rx="70" ry="16" fill="#93c5fd" opacity="0.35"/>
+            <!-- hand -->
+            <rect x="360" y="440" width="130" height="46" rx="22" fill="#fecaca"/>
+            <circle cx="362" cy="463" r="14" fill="#fecaca"/>
+            <circle cx="382" cy="463" r="14" fill="#fecaca"/>
+            <circle cx="402" cy="463" r="14" fill="#fecaca"/>
+            <circle cx="422" cy="463" r="14" fill="#fecaca"/>
+            <circle cx="442" cy="463" r="14" fill="#fecaca"/>
+            <!-- heat lines -->
+            <path d="M460 440c12-6 24-6 36 0" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+
+          <button class="reveal-btn" aria-expanded="false" aria-controls="ov-burn">Click to Reveal Example</button>
+
+          <div id="ov-burn" class="overlay" hidden>
+            <div class="overlay-panel" role="dialog" aria-labelledby="ov-burn-h" aria-modal="true">
+              <h3 id="ov-burn-h">First Aid steps — Burn</h3>
+              <p class="note">Remove the source of heat. Act quickly but gently.</p>
+              <ol class="steps">
+                <li>Cool the burn under cool running water for 20 minutes.</li>
+                <li>Remove rings or tight items before swelling starts.</li>
+                <li>Cover with a sterile, non-adhesive dressing or clean cloth.</li>
+                <li>Do not pop blisters or apply creams/ice. Seek help for large or facial burns.</li>
+              </ol>
+              <div class="overlay-actions">
+                <button class="btn-secondary" data-close>Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption id="cap-burn">
+          <p class="caption-title">What should you do first?</p>
+          <p class="caption-sub">Click to see First Aid steps.</p>
+        </figcaption>
+      </figure>
+
+      <!-- 3) Bleeding -->
+      <figure class="tile" role="group" aria-labelledby="cap-bleeding">
+        <div class="art" aria-live="polite">
+          <div class="corner-icon" aria-hidden="true">
+            <!-- droplet icon -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 3c4 6 6 8.5 6 11.2A6 6 0 1 1 6 14.2C6 11.5 8 9 12 3z" fill="#ef4444"/>
+            </svg>
+          </div>
+
+          <!-- Scene: forearm with small cut and bandage nearby -->
+          <svg role="img" aria-labelledby="title-bleeding desc-bleeding" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+            <title id="title-bleeding">Minor bleeding</title>
+            <desc id="desc-bleeding">An arm with a small cut and a bandage nearby.</desc>
+            <!-- surface -->
+            <rect x="0" y="520" width="800" height="280" fill="#eaf2ff"/>
+            <!-- arm -->
+            <rect x="180" y="440" width="380" height="64" rx="32" fill="#fed7aa"/>
+            <!-- small cut -->
+            <rect x="360" y="468" width="22" height="8" rx="3" fill="#ef4444"/>
+            <!-- droplet -->
+            <circle cx="370" cy="488" r="6" fill="#ef4444"/>
+            <!-- bandage nearby -->
+            <rect x="580" y="470" width="80" height="28" rx="8" fill="#fde68a" stroke="#f59e0b"/>
+            <rect x="605" y="472" width="30" height="24" rx="6" fill="#fcd34d"/>
+          </svg>
+
+          <button class="reveal-btn" aria-expanded="false" aria-controls="ov-bleeding">Click to Reveal Example</button>
+
+          <div id="ov-bleeding" class="overlay" hidden>
+            <div class="overlay-panel" role="dialog" aria-labelledby="ov-bleeding-h" aria-modal="true">
+              <h3 id="ov-bleeding-h">First Aid steps — Bleeding</h3>
+              <p class="note">Protect yourself if possible (gloves). Keep the person comfortable.</p>
+              <ol class="steps">
+                <li>Apply firm, direct pressure with a clean cloth or dressing.</li>
+                <li>Elevate the injured area if there is no fracture.</li>
+                <li>Once bleeding slows, clean around the wound with water; avoid deep scrubbing.</li>
+                <li>Cover with a sterile dressing. Seek help if bleeding won’t stop or is severe.</li>
+              </ol>
+              <div class="overlay-actions">
+                <button class="btn-secondary" data-close>Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption id="cap-bleeding">
+          <p class="caption-title">What should you do first?</p>
+          <p class="caption-sub">Click to see First Aid steps.</p>
+        </figcaption>
+      </figure>
+
+      <!-- 4) Fainting / Shock -->
+      <figure class="tile" role="group" aria-labelledby="cap-faint">
+        <div class="art" aria-live="polite">
+          <div class="corner-icon" aria-hidden="true">
+            <!-- calm info icon -->
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="12" cy="12" r="10" fill="#dbeafe" stroke="#3b82f6"/>
+              <rect x="11" y="10" width="2" height="7" rx="1" fill="#3b82f6"/>
+              <rect x="11" y="6" width="2" height="2" rx="1" fill="#3b82f6"/>
+            </svg>
+          </div>
+
+          <!-- Scene: student seated, dizzy -->
+          <svg role="img" aria-labelledby="title-faint desc-faint" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800">
+            <title id="title-faint">Fainting or shock</title>
+            <desc id="desc-faint">A student seated, looking dizzy with spiral lines.</desc>
+            <!-- floor -->
+            <rect x="0" y="520" width="800" height="280" fill="#eef4ff"/>
+            <!-- bench -->
+            <rect x="220" y="520" width="360" height="24" rx="10" fill="#c7d2fe"/>
+            <rect x="240" y="540" width="20" height="40" rx="6" fill="#a5b4fc"/>
+            <rect x="540" y="540" width="20" height="40" rx="6" fill="#a5b4fc"/>
+            <!-- person -->
+            <circle cx="380" cy="430" r="28" fill="#fde68a"/>
+            <rect x="340" y="454" width="100" height="70" rx="18" fill="#93c5fd"/>
+            <rect x="430" y="506" width="110" height="24" rx="10" fill="#64748b"/>
+            <rect x="320" y="506" width="90" height="24" rx="10" fill="#64748b"/>
+            <!-- dizzy spirals -->
+            <path d="M430 396c14 0 22 12 22 22 0 12-10 20-22 20-12 0-20-8-20-18 0-8 6-16 16-18" stroke="#94a3b8" stroke-width="3" fill="none"/>
+            <path d="M450 380c10 0 18 8 18 16 0 8-6 14-16 14" stroke="#94a3b8" stroke-width="3" fill="none"/>
+          </svg>
+
+          <button class="reveal-btn" aria-expanded="false" aria-controls="ov-faint">Click to Reveal Example</button>
+
+          <div id="ov-faint" class="overlay" hidden>
+            <div class="overlay-panel" role="dialog" aria-labelledby="ov-faint-h" aria-modal="true">
+              <h3 id="ov-faint-h">First Aid steps — Fainting / Shock</h3>
+              <p class="note">Move to a safe, quiet area. Reassure the person.</p>
+              <ol class="steps">
+                <li>Help them lie down and elevate legs unless there is injury.</li>
+                <li>Loosen tight clothing; check breathing and responsiveness.</li>
+                <li>Keep the person warm; do not give food or drink.</li>
+                <li>Seek medical help if they don’t recover quickly or symptoms persist.</li>
+              </ol>
+              <div class="overlay-actions">
+                <button class="btn-secondary" data-close>Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <figcaption id="cap-faint">
+          <p class="caption-title">What should you do first?</p>
+          <p class="caption-sub">Click to see First Aid steps.</p>
+        </figcaption>
+      </figure>
+    </section>
+
+    <footer>Learn how to respond in real-life emergencies.</footer>
+  </main>
+
+  <script>
+    (function () {
+      const buttons = document.querySelectorAll('.reveal-btn');
+      const overlays = document.querySelectorAll('.overlay');
+
+      function closeAll() {
+        overlays.forEach(ov => {
+          if (!ov.hasAttribute('hidden')) ov.setAttribute('hidden', '');
+        });
+        buttons.forEach(btn => btn.setAttribute('aria-expanded', 'false'));
+      }
+
+      buttons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.getAttribute('aria-controls');
+          const overlay = document.getElementById(id);
+          const isOpen = !overlay.hasAttribute('hidden');
+          closeAll();
+          if (!isOpen) {
+            overlay.removeAttribute('hidden');
+            btn.setAttribute('aria-expanded', 'true');
+            const dlg = overlay.querySelector('[role="dialog"]');
+            if (dlg) {
+              const focusable = dlg.querySelector('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])');
+              (focusable || dlg).focus({ preventScroll: true });
+            }
+          }
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        const overlayPanel = e.target.closest('.overlay-panel');
+        const isClose = e.target.closest('[data-close]');
+        if (isClose) {
+          closeAll();
+          return;
+        }
+        // click outside panel closes
+        const ov = e.target.closest('.overlay');
+        if (ov && !overlayPanel) {
+          closeAll();
+        }
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeAll();
+      });
+    })();
+  </script>
+</body>
+</html>
