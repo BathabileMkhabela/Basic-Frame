@@ -1,0 +1,185 @@
+/* Theme */
+:root {
+  --bg: #f7fbff;
+  --ink: #0f172a;
+  --soft-ink: #334155;
+  --blue-50: #eff6ff;
+  --blue-100: #dbeafe;
+  --blue-200: #bfdbfe;
+  --blue-300: #93c5fd;
+  --blue-400: #60a5fa;
+  --blue-500: #3b82f6;
+  --accent-warn: #f59e0b; /* warning triangle */
+  --accent-good: #10b981; /* success */
+  --tile-bg: #eaf3ff;
+  --tile-floor: #cfe3fb;
+  --shadow-1: 0 1px 2px rgba(15, 23, 42, 0.08), 0 2px 8px rgba(15, 23, 42, 0.06);
+  --shadow-2: 0 6px 20px rgba(15, 23, 42, 0.12), 0 2px 6px rgba(15, 23, 42, 0.06);
+  --radius: 16px;
+}
+
+/* Base */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--blue-50), #ffffff);
+}
+
+.page-header {
+  padding: 24px 20px 12px;
+  text-align: center;
+}
+.page-header h1 {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(1.5rem, 1rem + 2vw, 2.2rem);
+  letter-spacing: 0.2px;
+  color: #172554;
+}
+
+.wrapper { max-width: 1100px; margin: 0 auto; padding: 8px 20px 32px; }
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+@media (max-width: 720px) {
+  .gallery { grid-template-columns: 1fr; }
+}
+
+.card {
+  position: relative;
+  padding-bottom: 8px; /* space for captions */
+}
+
+/* Interactive tile */
+.tile {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1 / 1; /* perfect square */
+  border: 0;
+  border-radius: var(--radius);
+  cursor: pointer;
+  background: #ffffff;
+  box-shadow: var(--shadow-1);
+  overflow: hidden;
+  display: block;
+  padding: 0;
+}
+
+.tile:focus-visible {
+  outline: 3px solid var(--blue-400);
+  outline-offset: 2px;
+}
+
+.tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-2); }
+.tile:active { transform: translateY(0); box-shadow: var(--shadow-1); }
+
+.scene { width: 100%; height: 100%; display: block; }
+
+/* Corner badge */
+.tile-badge {
+  position: absolute;
+  top: 10px; left: 10px;
+  width: 32px; height: 32px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(6px);
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.15);
+  display: grid; place-items: center;
+  z-index: 2;
+}
+.tile-badge .icon { width: 18px; height: 18px; display: block; }
+
+/* CTA overlay */
+.tile-cta {
+  position: absolute;
+  bottom: 12px; left: 50%; transform: translateX(-50%);
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffffff, var(--blue-100));
+  color: var(--soft-ink);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: .2px;
+  box-shadow: 0 3px 12px rgba(15, 23, 42, 0.15);
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Example steps overlay (sibling of button, visually overlaid) */
+.example-steps {
+  position: absolute;
+  inset: 0; /* overlay entire card */
+  margin: 0;
+  background: rgba(15, 23, 42, 0.08);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 220ms ease, backdrop-filter 220ms ease;
+  backdrop-filter: blur(0px);
+}
+
+.example-steps > div, .example-steps-inner {
+  background: #ffffff;
+  border-radius: calc(var(--radius) - 2px);
+  box-shadow: var(--shadow-2);
+}
+
+.example-steps.open {
+  opacity: 1;
+  pointer-events: auto;
+  backdrop-filter: blur(2px);
+}
+
+.example-steps .panel {
+  width: min(92%, 520px);
+  max-height: min(86%, 520px);
+  overflow: auto;
+  padding: 18px 18px 16px;
+  border-radius: calc(var(--radius) - 2px);
+}
+
+.steps-title {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+  color: #0b2a5c;
+}
+
+.example-steps ul {
+  margin: 0 0 8px 22px;
+  padding: 0;
+  line-height: 1.5;
+}
+
+.example-steps li { margin: 4px 0; }
+
+.steps-note { margin: 8px 0 0; font-size: 0.85rem; color: #475569; }
+
+/* Captions directly beneath image */
+.caption {
+  margin: 8px 8px 0 4px;
+  font-size: 0.95rem;
+}
+.caption.primary { font-weight: 700; color: #0b2a5c; }
+.caption.secondary { color: #334155; opacity: 0.85; }
+
+/* Footer */
+.page-footer { text-align: center; padding: 22px 16px 36px; color: #344256; }
+.page-footer p { margin: 0; }
+
+/* A11y helpers */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .tile:hover, .tile:active { transform: none; }
+  .example-steps { transition: none; }
+}

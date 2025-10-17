@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Common First Aid Situations</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script defer src="script.js"></script>
+</head>
+<body>
+  <header class="page-header" role="banner">
+    <h1>Common First Aid Situations</h1>
+  </header>
+
+  <main class="wrapper" id="main" tabindex="-1">
+    <section class="gallery" aria-label="Common First Aid Situations Gallery">
+
+      <!-- FALL / ACCIDENT -->
+      <article class="card" data-situation="fall">
+        <button class="tile" aria-expanded="false" aria-controls="steps-fall" id="tile-fall">
+          <span class="sr-only">Accident or fall injury illustration. Click to reveal an example of first aid steps.</span>
+          <span class="tile-badge" aria-hidden="true">
+            <!-- warning triangle icon -->
+            <svg viewBox="0 0 24 24" class="icon"><path d="M12 3l10 18H2L12 3z" fill="#eab308"/><path d="M12 8v6" stroke="#1f2937" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="17" r="1.25" fill="#1f2937"/></svg>
+          </span>
+
+          <!-- Illustration: person lying on the ground beside a cone -->
+          <svg class="scene" viewBox="0 0 200 200" aria-hidden="true">
+            <!-- background -->
+            <defs>
+              <linearGradient id="bg1" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#eaf3ff" />
+                <stop offset="100%" stop-color="#d8e9ff" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="200" height="200" fill="url(#bg1)"/>
+            <!-- ground -->
+            <rect x="0" y="140" width="200" height="60" fill="#cfe3fb"/>
+            <!-- person -->
+            <circle cx="125" cy="120" r="10" fill="#ffd7ba"/>
+            <rect x="90" y="128" width="45" height="10" rx="5" fill="#5776b9"/>
+            <rect x="60" y="135" width="35" height="8" rx="4" fill="#7496d2" transform="rotate(-10 60 135)"/>
+            <rect x="120" y="138" width="30" height="8" rx="4" fill="#7496d2" transform="rotate(15 120 138)"/>
+            <!-- cone -->
+            <polygon points="50,140 60,120 70,140" fill="#f59e0b"/>
+            <rect x="48" y="140" width="24" height="6" fill="#e5a94d"/>
+          </svg>
+
+          <span class="tile-cta" aria-hidden="true">Click to Reveal Example</span>
+        </button>
+
+        <div class="example-steps" id="steps-fall" role="region" aria-labelledby="tile-fall" aria-hidden="true" tabindex="-1">
+          <h3 class="steps-title">First Aid Example</h3>
+          <ul>
+            <li>Ensure the area is safe; do not move them if severe injury suspected.</li>
+            <li>Check responsiveness and breathing; call emergency services if needed.</li>
+            <li>Control bleeding with clean pressure; apply cold pack to swelling.</li>
+            <li>Monitor for head, neck, or back pain; keep them warm and calm.</li>
+          </ul>
+          <p class="steps-note">Press Escape to close.</p>
+        </div>
+
+        <p class="caption primary">What should you do first?</p>
+        <p class="caption secondary">Click to see First Aid steps.</p>
+      </article>
+
+      <!-- BURN -->
+      <article class="card" data-situation="burn">
+        <button class="tile" aria-expanded="false" aria-controls="steps-burn" id="tile-burn">
+          <span class="sr-only">Burn scenario illustration. Click to reveal an example of first aid steps.</span>
+          <span class="tile-badge" aria-hidden="true">
+            <!-- medical cross icon -->
+            <svg viewBox="0 0 24 24" class="icon"><rect x="9" y="3" width="6" height="18" rx="1" fill="#3b82f6"/><rect x="3" y="9" width="18" height="6" rx="1" fill="#3b82f6"/></svg>
+          </span>
+
+          <!-- Illustration: hand near hot mug with steam -->
+          <svg class="scene" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#eaf3ff" />
+                <stop offset="100%" stop-color="#d8e9ff" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="200" height="200" fill="url(#bg2)"/>
+            <!-- counter -->
+            <rect x="0" y="140" width="200" height="60" fill="#cfe3fb"/>
+            <!-- mug -->
+            <rect x="120" y="110" width="40" height="30" rx="6" fill="#8fb3e8"/>
+            <rect x="115" y="110" width="50" height="6" rx="3" fill="#7aa4e0"/>
+            <rect x="155" y="115" width="12" height="16" rx="6" fill="#a7c3ef"/>
+            <!-- steam -->
+            <path d="M135 105c-4-5 4-8 0-13" stroke="#b6c9f1" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <path d="M145 103c-4-5 4-8 0-13" stroke="#b6c9f1" stroke-width="3" fill="none" stroke-linecap="round"/>
+            <!-- hand approaching -->
+            <rect x="60" y="115" width="50" height="18" rx="9" fill="#ffd7ba"/>
+            <circle cx="110" cy="124" r="9" fill="#ffd7ba"/>
+            <circle cx="100" cy="124" r="9" fill="#ffd7ba"/>
+            <circle cx="90" cy="124" r="9" fill="#ffd7ba"/>
+            <circle cx="80" cy="124" r="9" fill="#ffd7ba"/>
+            <!-- heat glow -->
+            <circle cx="120" cy="115" r="10" fill="#fca5a5" opacity="0.6"/>
+          </svg>
+
+          <span class="tile-cta" aria-hidden="true">Click to Reveal Example</span>
+        </button>
+
+        <div class="example-steps" id="steps-burn" role="region" aria-labelledby="tile-burn" aria-hidden="true" tabindex="-1">
+          <h3 class="steps-title">First Aid Example</h3>
+          <ul>
+            <li>Cool the burn under cool running water for 10–20 minutes.</li>
+            <li>Remove tight items and rings gently; do not break blisters.</li>
+            <li>Do not apply ice, butter, or ointments; cover with a sterile dressing.</li>
+            <li>Seek medical help for large, deep, or facial burns.</li>
+          </ul>
+          <p class="steps-note">Press Escape to close.</p>
+        </div>
+
+        <p class="caption primary">What should you do first?</p>
+        <p class="caption secondary">Click to see First Aid steps.</p>
+      </article>
+
+      <!-- BLEEDING -->
+      <article class="card" data-situation="bleeding">
+        <button class="tile" aria-expanded="false" aria-controls="steps-bleeding" id="tile-bleeding">
+          <span class="sr-only">Bleeding from a small cut illustration. Click to reveal an example of first aid steps.</span>
+          <span class="tile-badge" aria-hidden="true">
+            <!-- bandage icon -->
+            <svg viewBox="0 0 24 24" class="icon">
+              <rect x="3" y="9" width="18" height="6" rx="3" fill="#60a5fa"/>
+              <circle cx="8" cy="12" r="1" fill="#1f2937"/>
+              <circle cx="12" cy="12" r="1" fill="#1f2937"/>
+              <circle cx="16" cy="12" r="1" fill="#1f2937"/>
+            </svg>
+          </span>
+
+          <!-- Illustration: arm with small cut and bandage beside -->
+          <svg class="scene" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#eaf3ff" />
+                <stop offset="100%" stop-color="#d8e9ff" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="200" height="200" fill="url(#bg3)"/>
+            <!-- arm -->
+            <rect x="40" y="110" width="120" height="24" rx="12" fill="#ffd7ba"/>
+            <!-- small cut -->
+            <rect x="100" y="119" width="16" height="2.5" rx="1.25" fill="#ef4444"/>
+            <!-- bandage beside -->
+            <rect x="150" y="112" width="28" height="20" rx="10" fill="#a7c3ef"/>
+            <rect x="155" y="118" width="18" height="8" rx="4" fill="#d0def6"/>
+            <circle cx="162" cy="122" r="1.2" fill="#6b7280"/>
+            <circle cx="166" cy="122" r="1.2" fill="#6b7280"/>
+          </svg>
+
+          <span class="tile-cta" aria-hidden="true">Click to Reveal Example</span>
+        </button>
+
+        <div class="example-steps" id="steps-bleeding" role="region" aria-labelledby="tile-bleeding" aria-hidden="true" tabindex="-1">
+          <h3 class="steps-title">First Aid Example</h3>
+          <ul>
+            <li>Wash hands or wear gloves if available; apply direct pressure with clean cloth.</li>
+            <li>Elevate the area if possible; clean around the wound with water.</li>
+            <li>Cover with sterile dressing or bandage; do not remove soaked dressings—add more.</li>
+            <li>Seek medical care for deep, gaping, or contaminated wounds.</li>
+          </ul>
+          <p class="steps-note">Press Escape to close.</p>
+        </div>
+
+        <p class="caption primary">What should you do first?</p>
+        <p class="caption secondary">Click to see First Aid steps.</p>
+      </article>
+
+      <!-- FAINTING / SHOCK -->
+      <article class="card" data-situation="fainting">
+        <button class="tile" aria-expanded="false" aria-controls="steps-fainting" id="tile-fainting">
+          <span class="sr-only">Fainting or shock illustration. Click to reveal an example of first aid steps.</span>
+          <span class="tile-badge" aria-hidden="true">
+            <!-- calm info icon -->
+            <svg viewBox="0 0 24 24" class="icon"><circle cx="12" cy="12" r="10" fill="#93c5fd"/><rect x="11" y="10" width="2" height="7" rx="1" fill="#1f2937"/><rect x="11" y="6.5" width="2" height="2" rx="1" fill="#1f2937"/></svg>
+          </span>
+
+          <!-- Illustration: student seated, dizzy swirl -->
+          <svg class="scene" viewBox="0 0 200 200" aria-hidden="true">
+            <defs>
+              <linearGradient id="bg4" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#eaf3ff" />
+                <stop offset="100%" stop-color="#d8e9ff" />
+              </linearGradient>
+            </defs>
+            <rect x="0" y="0" width="200" height="200" fill="url(#bg4)"/>
+            <!-- floor line -->
+            <rect x="0" y="150" width="200" height="50" fill="#cfe3fb"/>
+            <!-- chair -->
+            <rect x="70" y="120" width="50" height="8" rx="4" fill="#7aa4e0"/>
+            <rect x="80" y="128" width="8" height="28" rx="4" fill="#8fb3e8"/>
+            <rect x="110" y="128" width="8" height="28" rx="4" fill="#8fb3e8"/>
+            <!-- person sitting -->
+            <circle cx="115" cy="110" r="10" fill="#ffd7ba"/>
+            <rect x="95" y="118" width="40" height="12" rx="6" fill="#5776b9"/>
+            <rect x="100" y="130" width="14" height="28" rx="7" fill="#7496d2"/>
+            <rect x="120" y="130" width="14" height="28" rx="7" fill="#7496d2"/>
+            <!-- dizzy swirl -->
+            <path d="M135 95c10 0 10 14 0 14s-10 14 0 14" stroke="#93c5fd" stroke-width="3" fill="none" stroke-linecap="round"/>
+          </svg>
+
+          <span class="tile-cta" aria-hidden="true">Click to Reveal Example</span>
+        </button>
+
+        <div class="example-steps" id="steps-fainting" role="region" aria-labelledby="tile-fainting" aria-hidden="true" tabindex="-1">
+          <h3 class="steps-title">First Aid Example</h3>
+          <ul>
+            <li>Help them sit or lie down; elevate legs if possible.</li>
+            <li>Loosen tight clothing; ensure fresh air.</li>
+            <li>Check responsiveness and breathing; place in recovery position if needed.</li>
+            <li>Seek help if fainting recurs or they don’t quickly recover.</li>
+          </ul>
+          <p class="steps-note">Press Escape to close.</p>
+        </div>
+
+        <p class="caption primary">What should you do first?</p>
+        <p class="caption secondary">Click to see First Aid steps.</p>
+      </article>
+
+    </section>
+  </main>
+
+  <footer class="page-footer" role="contentinfo">
+    <p>Learn how to respond in real-life emergencies.</p>
+  </footer>
+</body>
+</html>
